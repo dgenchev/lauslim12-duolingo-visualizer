@@ -66,12 +66,19 @@ def run() -> tuple[bool, bool]:
     # Get the possible data.
     raw_user, raw_summary = api.fetch_data(username, token)
     
-    # Debug: Log the raw API response
-    log(f"Raw user data: {raw_user}")
-    log(f"Raw summary data: {raw_summary}")
-    
-    if raw_summary.get("summaries") and len(raw_summary["summaries"]) > 0:
-        log(f"First summary entry: {raw_summary['summaries'][0]}")
+    # Debug: log only the fields this script consumes. The repository is public, so
+    # Actions logs are too: never dump the raw profile (name, ID, settings, etc).
+    log(
+        f"User data: siteStreak={raw_user.get('siteStreak')}, "
+        f"learning_language={raw_user.get('learning_language')}"
+    )
+    summaries_raw = raw_summary.get("summaries") or []
+    log(f"Summary data: {len(summaries_raw)} entries")
+
+    if summaries_raw:
+        summary_fields = ("date", "gainedXp", "numSessions", "totalSessionTime")
+        first_summary = {key: summaries_raw[0].get(key) for key in summary_fields}
+        log(f"First summary entry: {first_summary}")
     else:
         log("No summaries found in API response")
 
