@@ -69,7 +69,7 @@ def run() -> tuple[bool, bool]:
     # Debug: log only the fields this script consumes. The repository is public, so
     # Actions logs are too: never dump the raw profile (name, ID, settings, etc).
     log(
-        f"User data: siteStreak={raw_user.get('siteStreak')}, "
+        f"User data: site_streak={raw_user.get('site_streak', raw_user.get('siteStreak'))}, "
         f"learning_language={raw_user.get('learning_language')}"
     )
     summaries_raw = raw_summary.get("summaries") or []
