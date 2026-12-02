@@ -45,7 +45,7 @@ jobs:
           echo "COMMIT_MESSAGE=auto: Duolingo status as of $NOW" >> $GITHUB_ENV
 
       - name: Commit changes and push them to GitHub
-        uses: EndBug/add-and-commit@v9
+        uses: EndBug/add-and-commit@v11
         with:
           add: "data"
           author_name: ${{ secrets.GIT_AUTHOR_NAME }}
