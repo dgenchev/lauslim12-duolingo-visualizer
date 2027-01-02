@@ -21202,5 +21202,11 @@
     "session_time": 1346,
     "streak": 789,
     "xp_today": 1384
+  },
+  "2027/01/01": {
+    "number_of_sessions": 6,
+    "session_time": 575,
+    "streak": 790,
+    "xp_today": 366
   }
 }
